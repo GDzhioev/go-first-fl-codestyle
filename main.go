@@ -72,16 +72,15 @@ func start_training(char_name, char_class string) string {
 		fmt.Print("Введи команду: ")
 		fmt.Scanf("%s\n", &cmd)
 
-		if cmd == "attack" {
-			fmt.Println(attack(char_name, char_class))
-		}
-
-		if cmd == "defence" {
-			fmt.Println(defence(char_name, char_class))
-		}
-
-		if cmd == "special" {
-			fmt.Println(special(char_name, char_class))
+		switch {
+		case cmd == "attack":
+			fmt.Println(attack(charName, charClass))
+		case cmd == "defense":
+			fmt.Println(defense(charName, charClass))
+		case cmd == "special":
+			fmt.Println(special(charName, charClass))
+		default:
+			fmt.Println("неизвестная команда")
 		}
 	}
 
